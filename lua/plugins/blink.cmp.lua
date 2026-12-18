@@ -164,7 +164,20 @@ return {
         "lazydev",
         "minuet",
       },
+      per_filetype = {
+        gitignore = function()
+          if vim.api.nvim_get_current_line():match("^!?/") then
+            return { "gitignore_path" }
+          end
+          return { inherit_defaults = true }
+        end,
+      },
       providers = {
+        gitignore_path = {
+          module = "blink.cmp.sources.path",
+          -- Git 以当前 .gitignore 所在目录为 / 的起点。
+          opts = { ignore_root_slash = true, show_hidden_files_by_default = true },
+        },
         copilot = {
           name = "copilot",
           module = "blink-copilot",
